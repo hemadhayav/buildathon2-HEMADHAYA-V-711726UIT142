@@ -1,33 +1,49 @@
-from flask import Flask, redirect, render_template, request
+import pygame
+import random
 
-app = Flask(__name__)
-messages = []
+pygame.init()
 
+WIDTH, HEIGHT = 800, 600
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+pygame.display.set_caption("Catch the Ball")
 
-@app.route("/")
-def home():
-    return render_template("index.html", messages=messages)
+clock = pygame.time.Clock()
 
+player = pygame.Rect(350, 540, 100, 20)
+ball_x = random.randint(20, 780)
+ball_y = 0
+ball_radius = 15
+ball_speed = 5
 
-@app.route("/about")
-def about():
-    return "<h1>About</h1><p>Made at Buildathon 2</p><a href='/'>Home</a>"
+running = True
 
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
 
-@app.route("/hello/<name>")
-def hello(name):
-    return f"<h1>Hello, {name}! 👋</h1><a href='/'>Home</a>"
+    keys = pygame.key.get_pressed()
 
+    if keys[pygame.K_LEFT] and player.left > 0:
+        player.x -= 7
 
-@app.route("/sign", methods=["POST"])
-def sign():
-    name = request.form.get("name", "").strip()
-    message = request.form.get("message", "").strip()
-    if name and message:
-        messages.append({"name": name, "message": message})
-    return redirect("/")
+    if keys[pygame.K_RIGHT] and player.right < WIDTH:
+        player.x += 7
 
+    ball_y += ball_speed
 
-if __name__ == "__main__":
-    app.run(debug=True, port=8000)
-    
+    if ball_y > HEIGHT:
+        ball_x = random.randint(20, 780)
+        ball_y = 0
+
+    screen.fill((20, 20, 35))
+
+    pygame.draw.circle(screen, (255, 200, 0),
+                       (ball_x, ball_y), ball_radius)
+
+    pygame.draw.rect(screen, (0, 200, 255), player)
+
+    pygame.display.flip()
+    clock.tick(60)
+
+pygame.quit()
