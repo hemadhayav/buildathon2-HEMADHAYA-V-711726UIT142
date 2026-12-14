@@ -33,3 +33,27 @@ maths = col1.number_input("Maths", min_value=0, max_value=100, value=80)
 #         then: st.bar_chart(data, x="Subject", y="Marks")
 
 # TODO 5 (extra): if the average is 75 or more, show st.success("🏆 Distinction!").
+
+import streamlit as st
+
+st.title("Marks Calculator")
+
+name = st.text_input("Enter student name")
+
+mark1 = st.number_input("Subject 1 Marks", min_value=0, max_value=100)
+mark2 = st.number_input("Subject 2 Marks", min_value=0, max_value=100)
+mark3 = st.number_input("Subject 3 Marks", min_value=0, max_value=100)
+
+if st.button("Calculate"):
+    total = mark1 + mark2 + mark3
+    average = total / 3
+
+    st.write("Student Name:", name)
+    st.write("Total Marks:", total)
+    st.write("Average:", average)
+
+    if average >= 40:
+        st.success("Pass")
+    else:
+        st.error("Fail")
+
